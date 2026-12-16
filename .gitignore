@@ -1,9 +1,4 @@
-# ===================================================================
-#  Course material is NEVER committed.
-#  From courses/<COURSE>/ only your own texts go into git:
-#  course.md and lesson-*.md. Everything else stays local:
-#  scripts, slides, figures cropped from the script, PDFs, work files.
-# ===================================================================
+# Course material stays local, only course.md and lesson-*.md are committed
 courses/*/*
 courses/*/.*
 !courses/*/course.md

@@ -1,4 +1,4 @@
-"""Extract figures from the script PDF: raster images AND vector graphics, named after the script's figure number."""
+"""Extract figures (raster and vector) from the script PDF, named after their figure number."""
 from __future__ import annotations
 
 import csv
@@ -70,8 +70,7 @@ def _collect(page, top, bottom):
 
 
 def figure_region(page, cap):
-    """Region belonging to a caption. IU scripts usually put 'Abbildung N: ...' ABOVE the graphic
-    and 'Quelle: ...' below it. Both sides are searched, the closer one wins."""
+    """Graphic region for a caption, searched above and below, the closer side wins."""
     above = _collect(page, _top_limit(page, cap), cap.y0)
     below = _collect(page, cap.y1, _bottom_limit(page, cap))
     if above is None or below is None:
@@ -95,8 +94,7 @@ def source_for(page, region) -> str:
 
 
 def extract(pdf: Path, pages: list[int], lesson: int, dest: Path, raw: Path, overwrite=False) -> list[dict]:
-    """Crop every captioned figure and save it as l<N>-fig-<NNN>.png.
-    Existing files are kept (manual fixes) unless overwrite=True."""
+    """Crop every captioned figure to l<N>-fig-<NNN>.png. Existing files are kept unless overwrite=True."""
     doc = pymupdf.open(pdf)
     dest.mkdir(parents=True, exist_ok=True)
     raw.mkdir(parents=True, exist_ok=True)
@@ -143,12 +141,12 @@ def crop(pdf: Path, page_no: int, dest: Path, box=None, index: int = 0, dpi: int
     else:
         caps = captions(page)
         if not caps:
-            raise ValueError("no caption found on this page, pass --box")
+            raise ValueError("keine Bildunterschrift auf der Seite, bitte --box angeben")
         region = figure_region(page, caps[index]["rect"])
         if region is None:
-            raise ValueError("no graphic found near the caption, pass --box")
+            raise ValueError("keine Grafik bei der Bildunterschrift gefunden, bitte --box angeben")
         clip = (region + (-4, -4, 4, 4)) & page.rect
     dest.parent.mkdir(parents=True, exist_ok=True)
     page.get_pixmap(dpi=dpi, clip=clip).save(dest)
-    return (f"{dest.name}: page {page_no}, region {tuple(round(x) for x in clip)} pt "
-            f"(page size {page.rect.width:.0f}×{page.rect.height:.0f} pt)")
+    return (f"{dest.name}: Seite {page_no}, Bereich {tuple(round(x) for x in clip)} pt "
+            f"(Seitengröße {page.rect.width:.0f}×{page.rect.height:.0f} pt)")

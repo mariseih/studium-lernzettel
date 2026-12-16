@@ -44,7 +44,7 @@ def course_dir(name: str) -> Path:
     p = Path(name)
     d = p if p.is_dir() else COURSES / name
     if not d.is_dir():
-        raise ConfigError(f"Course '{name}' not found. Create it with: python3 lz.py course {name}")
+        raise ConfigError(f"Kurs '{name}' nicht gefunden. Anlegen mit: python3 lz.py course {name}")
     return d.resolve()
 
 
@@ -62,12 +62,12 @@ def lesson(cdir: Path, n: int) -> dict:
     c = load_course(cdir)
     info = c.get("lessons", {}).get(n)
     if info is None:
-        raise ConfigError(f"Lesson {n} missing under 'lessons:' in {cdir / 'course.md'}")
+        raise ConfigError(f"Lektion {n} fehlt unter 'lessons:' in {cdir / 'course.md'}")
     if not info.get("pages"):
-        raise ConfigError(f"Lesson {n}: set 'pages' (PDF page range) in course.md")
+        raise ConfigError(f"Lektion {n}: 'pages' (PDF-Seitenbereich) in course.md eintragen")
     script = cdir / (info.get("script") or c.get("script") or "")
     if not script.is_file():
-        raise ConfigError(f"Script PDF not found: {script} (check 'script:' in course.md)")
+        raise ConfigError(f"Skript-PDF nicht gefunden: {script} ('script:' in course.md prüfen)")
     return {
         "course": c,
         "n": n,

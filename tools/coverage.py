@@ -1,9 +1,4 @@
-"""Coverage check: did every script paragraph and every figure make it into the study sheet?
-
-Heuristic: for each paragraph, measure the share of its content words (by stem) that occur in the lesson
-Markdown. The script's learning objectives and summary are skipped, they do not belong in the sheet.
-A paragraph above the threshold is probably covered. Below it, re-read it in the script.
-"""
+"""Coverage check: is every script paragraph and figure in the study sheet? Word-stem heuristic."""
 from __future__ import annotations
 
 import re
@@ -118,22 +113,22 @@ def check(pdf: Path, pages: list[int], md: Path, report: Path, threshold: float 
         "paragraphs": checked, "weak": len(weak), "skipped": skipped,
         "figures": len(figs_script), "figures_missing": figs_missing, "terms_missing": len(missing_terms),
     }
-    r = [f"# Coverage · {md.name}\n",
-         f"Script: {pdf.name}, pages {pages[0]} to {pages[-1]}, threshold {threshold:.0%}\n",
-         f"- Paragraphs checked: {checked}, to re-read: **{len(weak)}**",
-         f"- Skipped (learning objectives, summary): {skipped}",
-         f"- Figures in script: {len(figs_script)}, missing in sheet: **{len(figs_missing)}**",
-         f"- Key terms, abbreviations, numbers not found: **{len(missing_terms)}**\n"]
+    r = [f"# Abdeckung · {md.name}\n",
+         f"Skript: {pdf.name}, Seiten {pages[0]} bis {pages[-1]}, Schwelle {threshold:.0%}\n",
+         f"- Absätze geprüft: {checked}, davon nachzulesen: **{len(weak)}**",
+         f"- Übersprungen (Lernziele, Zusammenfassung): {skipped}",
+         f"- Abbildungen im Skript: {len(figs_script)}, fehlen im Lernzettel: **{len(figs_missing)}**",
+         f"- Fachbegriffe, Abkürzungen, Zahlen ohne Treffer: **{len(missing_terms)}**\n"]
     if figs_missing:
-        r += ["## Missing figures\n", ", ".join(f"Abb. {n}" for n in figs_missing) + "\n"]
+        r += ["## Fehlende Abbildungen\n", ", ".join(f"Abb. {n}" for n in figs_missing) + "\n"]
     if weak:
-        r.append("## Weakly covered paragraphs\n")
+        r.append("## Absätze mit geringer Abdeckung\n")
         for p, q, t, missing in sorted(weak, key=lambda x: (x[0], x[1])):
-            r += [f"### p. {p} · {q:.0%}", f"> {t[:600]}{'…' if len(t) > 600 else ''}\n",
-                  f"Missing words: {', '.join(missing[:25])}\n"]
+            r += [f"### S. {p} · {q:.0%}", f"> {t[:600]}{'…' if len(t) > 600 else ''}\n",
+                  f"Fehlende Wörter: {', '.join(missing[:25])}\n"]
     if missing_terms:
-        r.append("## Key terms, abbreviations, numbers not found\n")
+        r.append("## Fachbegriffe, Abkürzungen, Zahlen ohne Treffer\n")
         for term, ps in sorted(missing_terms.items(), key=lambda x: (min(x[1]), x[0].lower())):
-            r.append(f"- `{term}` (p. {', '.join(map(str, sorted(ps)))})")
+            r.append(f"- `{term}` (S. {', '.join(map(str, sorted(ps)))})")
     report.write_text("\n".join(r) + "\n", encoding="utf-8")
     return summary

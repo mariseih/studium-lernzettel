@@ -5,10 +5,10 @@ unabhängig vom Fach. Kursspezifisches steht nur in `courses/<KURS>/course.md`.
 
 Alle Schritte laufen über **einen Befehl**: `python3 lz.py …` (Übersicht: `python3 lz.py -h`).
 
-**Sprache im Repo:** Code ist komplett **Englisch** (Python, CSS, Bezeichner, Kommentare, Docstrings, CLI-Befehle
-und Ausgaben, Datei- und Ordnernamen, YAML-Schlüssel). **Deutsch** sind nur README-Dateien, diese CLAUDE.md, die
-Notizen in `course.md` und der Lernzettel-Inhalt samt Kasten-Markup (`::: merke` usw.). Neuen Code immer englisch
-schreiben.
+**Sprache im Repo:** Aller **Code ist Englisch** (Python, CSS, Bezeichner, Kommentare, Docstrings, Befehlsnamen,
+Datei- und Ordnernamen, YAML-Schlüssel, `.gitignore`). Kommentare kurz halten, eine Zeile reicht. **Alles, was die
+Nutzerin liest oder ausfüllt, ist Deutsch:** READMEs, diese CLAUDE.md, Ausgaben und Hilfe von `lz.py`, Berichte,
+die Kommentare in `course.md` und der Lernzettel-Inhalt samt Kasten-Markup (`::: merke` usw.).
 
 ---
 
@@ -66,7 +66,7 @@ Titel + **PDF-Seitenbereich** eintragen. Die Lektionsdateien brauchen dann kein 
 4. **Prüfen**: `python3 lz.py check <KURS> <N>`
    Baut das PDF, meldet Stilfehler mit Zeilennummer, fehlende oder nicht eingebundene Bilder, schwach abgedeckte
    Skript-Absätze und fehlende Abbildungen (Details in `.work/l<N>/coverage.md`) und legt `preview.png` an.
-   Gemeldete Absätze im Skript nachlesen und ergänzen. Wiederholen bis **„DONE: no open issues“**.
+   Gemeldete Absätze im Skript nachlesen und ergänzen. Wiederholen bis **„FERTIG: keine offenen Punkte“**.
    Nur reine Überleitungssätze dürfen offen bleiben (in der Abschlussmeldung nennen).
 5. **Sichtkontrolle**: `preview.png` ansehen: leere Flächen, zu kleine oder abgeschnittene Bilder, zerrissene Kästen.
 6. **Abschlussmeldung**, kurz: Seitenzahl, Abbildungen Skript vs. Lernzettel, Ergebnis von `check`, bewusst
@@ -198,7 +198,7 @@ Gerendert zu sehen in `template/example/out/Lernzettel_Template.pdf`.
 
 ## 8 · Checkliste vor Abgabe
 
-- [ ] `lz.py check` meldet „DONE: no open issues“ (oder offene Überleitungssätze sind begründet)
+- [ ] `lz.py check` meldet „FERTIG: keine offenen Punkte“ (oder offene Überleitungssätze sind begründet)
 - [ ] Gliederung identisch mit dem Skript
 - [ ] Jede Abbildung angesehen, sauber beschnitten, mit Skriptnummer und Quelle
 - [ ] Aufzählungen vollständig, Zahlen, Jahre und Quellen übernommen

@@ -12,8 +12,7 @@ from . import style
 
 CSS_FILE = C.TEMPLATE / "lernzettel.css"
 
-# Box markup is written inside German notes, so its keywords and default labels stay German:
-#   ::: merke [custom label] ... :::      suffix "-lang" lets a long box break across pages
+# Box markup stays German (it lives in German notes): ::: merke [label] ... :::, suffix "-lang" allows page breaks
 BOX_LABELS = {
     "definition": "Kerndefinition",
     "merke": "Merke",
@@ -28,7 +27,7 @@ IMAGE_PARAGRAPH = re.compile(r"<p>\s*(<img [^>]*?/?>)\s*</p>")
 IMAGE_MD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
-# ------------------------------------------------------------------ metadata
+# Metadata
 def metadata(md: Path, front_matter: dict) -> dict:
     """course.md supplies course data and the lesson title. The lesson's own front matter overrides."""
     c = C.load_course(md.parent)
@@ -43,7 +42,7 @@ def metadata(md: Path, front_matter: dict) -> dict:
     return meta
 
 
-# ------------------------------------------------------------------ boxes
+# Boxes
 def expand_boxes(text: str, meta: dict, warnings: list) -> str:
     labels = dict(BOX_LABELS)
     if meta.get("practice_label"):
@@ -56,7 +55,7 @@ def expand_boxes(text: str, meta: dict, warnings: list) -> str:
             if kind.endswith("-lang"):
                 kind, extra = kind[:-5], " long"
             if kind not in labels:
-                warnings.append(f"unknown box type '{kind}' (allowed: {', '.join(labels)})")
+                warnings.append(f"unbekannter Kastentyp '{kind}' (erlaubt: {', '.join(labels)})")
                 kind = "info"
             label = m.group(2) if m.group(2) is not None else labels[kind]
             out.append(f'\n<div class="box {kind}{extra}" markdown="1">\n')
@@ -69,12 +68,12 @@ def expand_boxes(text: str, meta: dict, warnings: list) -> str:
         else:
             out.append(line)
     if open_boxes:
-        warnings.append(f"{open_boxes} box{'es' if open_boxes > 1 else ''} not closed with ':::'")
+        warnings.append(f"{open_boxes} {'Kasten' if open_boxes == 1 else 'Kästen'} nicht mit ':::' geschlossen")
         out.extend(["\n</div>\n"] * open_boxes)
     return "\n".join(out)
 
 
-# ------------------------------------------------------------------ HTML
+# HTML
 def wrap_figures(h: str) -> str:
     """Turn a paragraph holding only an image into <figure> with the alt text as caption."""
     def replace(m):
@@ -110,7 +109,7 @@ def html_document(body: str, meta: dict, warnings: list) -> str:
             f'<div class="course-string">{html.escape(header)}</div>{title_block(meta)}{h}</body></html>')
 
 
-# ------------------------------------------------------------------ checks
+# Checks
 def check_images(body: str, md: Path, n) -> list[str]:
     """Missing image files, and extracted figures of this lesson that are never used."""
     warnings, used = [], set()
@@ -118,12 +117,12 @@ def check_images(body: str, md: Path, n) -> list[str]:
         p = (md.parent / src).resolve()
         used.add(p)
         if not p.exists():
-            warnings.append(f"image missing: {src}")
+            warnings.append(f"Bild fehlt: {src}")
     fig_dir = md.parent / "figures"
     if fig_dir.is_dir() and n is not None:
         for f in sorted(fig_dir.glob(f"l{int(n)}-fig-*.png")):
             if f.resolve() not in used:
-                warnings.append(f"image not used: figures/{f.name}")
+                warnings.append(f"Bild nicht eingebunden: figures/{f.name}")
     return warnings
 
 
@@ -139,7 +138,7 @@ def output_name(meta: dict, md: Path) -> str:
     return f"Lernzettel_L{n}_{t}.pdf" if n is not None else f"Lernzettel_{t}.pdf"
 
 
-# ------------------------------------------------------------------ build
+# Build
 def build(md: Path, write_html: bool = False) -> tuple[Path, list[str], list[tuple[int, str]]]:
     """Build the PDF. Returns (pdf_path, warnings, style_issues)."""
     from weasyprint import CSS, HTML  # imported late so lz.py can print an install hint

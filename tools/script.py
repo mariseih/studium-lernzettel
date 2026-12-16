@@ -66,8 +66,7 @@ def chapters(pdf: Path, pages: list[int], lesson: int) -> list[dict]:
 
 
 def skeleton(lesson: int, chaps: list[dict], figs: list[dict]) -> str:
-    """Starting lesson file: sections as '#', each with the figures from its pages (to be placed).
-    The generated text is German because it lives inside the German notes."""
+    """Starting lesson file: sections as '#', each with the figures from its pages (German, like the notes)."""
     out = [
         "<!-- Gerüst von 'lz.py start'. Inhalt nach CLAUDE.md Absatz für Absatz einfügen.",
         "     Abbildungen stehen im richtigen Unterkapitel, aber noch nicht an der genauen Stelle. -->",

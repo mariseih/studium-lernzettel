@@ -1,16 +1,16 @@
 ---
-# Course data, applies to every lesson of this course
+# Kursdaten, gelten für alle Lektionen dieses Kurses
 course_code: KURSCODE01
 course: Kursname laut Skript
-course_short: Kursname kurz           # shown in the page header
-script: sources/script.pdf            # path relative to this folder
-# practice_label: Praxisbezug         # optional: custom label for ::: praxis boxes
+course_short: Kursname kurz           # erscheint in der Kopfzeile
+script: sources/script.pdf            # Pfad relativ zu diesem Ordner
+# practice_label: Praxisbezug         # optional: eigenes Label für ::: praxis
 
-# Lessons: PDF page numbers as shown in the PDF viewer (not the printed page numbers)
+# Lektionen: PDF-Seitennummern wie im PDF-Viewer (nicht die gedruckten Seitenzahlen)
 lessons:
   1: {title: "Titel der Lektion 1", pages: "12-40"}
   2: {title: "Titel der Lektion 2", pages: "41-70"}
-  # 3: {title: "…", pages: "71-98", script: sources/other.pdf}   # optional: other script for one lesson
+  # 3: {title: "…", pages: "71-98", script: sources/other.pdf}   # optional: anderes Skript für eine Lektion
 ---
 
 # Besonderheiten

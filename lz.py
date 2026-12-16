@@ -1,19 +1,5 @@
 #!/usr/bin/env python3
-"""
-lz: one command for every step of building a study sheet (Lernzettel)
-
-  python3 lz.py course <COURSE>                 create a course folder with course.md
-  python3 lz.py start <COURSE> <N> [--force]    prepare lesson N: script text, page images,
-                                                figures, skeleton lesson-NN.md
-  python3 lz.py build <COURSE> [N]              build PDF (without N: all lessons)
-  python3 lz.py check <COURSE> <N>              build + style + coverage + preview image
-  python3 lz.py fig <COURSE> <N> <FIG-NO> --page P [--box X0 Y0 X1 Y1]
-                                                (re-)crop a single figure
-  python3 lz.py template                        rebuild the template PDF
-
-<COURSE> is the folder name under courses/ (e.g. the course code).
-Working files go to courses/<COURSE>/.work/l<N>/ (never committed).
-"""
+"""lz: one command for every step of building a study sheet. User-facing output is German."""
 from __future__ import annotations
 
 import argparse
@@ -31,7 +17,7 @@ try:
     from tools import build, coverage, figures, script
     from tools import course as C
 except ImportError as e:  # friendly hint instead of a traceback
-    sys.exit(f"Missing package: {e.name}\nSetup: pip install -r requirements.txt  (macOS first: brew install pango)")
+    sys.exit(f"Paket fehlt: {e.name}\nEinrichten: pip install -r requirements.txt  (macOS vorher: brew install pango)")
 
 
 def ok(msg):
@@ -47,26 +33,26 @@ def report_build(pdf, warnings, style_issues, base: Path) -> int:
     for w in warnings:
         warn(w)
     if style_issues:
-        warn(f"{len(style_issues)} style issue(s) (CLAUDE.md §4):")
+        warn(f"{len(style_issues)} Stilfehler (CLAUDE.md §4):")
         for line, msg in style_issues:
-            print(f"      line {line}: {msg}")
+            print(f"      Zeile {line}: {msg}")
     return len(warnings) + len(style_issues)
 
 
-# ------------------------------------------------------------------ commands
+# Commands
 def cmd_course(a):
     d = C.COURSES / a.course
     for sub in ("sources", "figures"):
         (d / sub).mkdir(parents=True, exist_ok=True)
     target = d / "course.md"
     if target.exists():
-        warn(f"{target.relative_to(ROOT)} already exists, left unchanged")
+        warn(f"{target.relative_to(ROOT)} existiert schon, nicht überschrieben")
     else:
         text = (C.TEMPLATE / "course-template" / "course.md").read_text(encoding="utf-8")
         target.write_text(text.replace("KURSCODE01", a.course), encoding="utf-8")
-        ok(f"created {target.relative_to(ROOT)}")
-    print(f"Next: put the script PDF into courses/{a.course}/sources/, fill in course.md, "
-          f"then run: python3 lz.py start {a.course} 1")
+        ok(f"angelegt: {target.relative_to(ROOT)}")
+    print(f"Weiter: Skript nach courses/{a.course}/sources/ legen, course.md ausfüllen, "
+          f"dann: python3 lz.py start {a.course} 1")
 
 
 def cmd_start(a):
@@ -74,30 +60,30 @@ def cmd_start(a):
     L = C.lesson(cdir, a.n)
     pages = C.parse_pages(L["pages_spec"], pymupdf.open(L["script"]).page_count)
     work = L["work"]
-    print(f"Lesson {a.n}: {L['title']} · script pages {pages[0]} to {pages[-1]} ({len(pages)} pages)")
+    print(f"Lektion {a.n}: {L['title']} · Skriptseiten {pages[0]} bis {pages[-1]} ({len(pages)} S.)")
 
     chars = script.export_text(L["script"], pages, work / "script.md")
-    ok(f"script text: {(work / 'script.md').relative_to(cdir)} ({chars // 1000}k characters)")
+    ok(f"Skripttext: {(work / 'script.md').relative_to(cdir)} ({chars // 1000}k Zeichen)")
     script.render_pages(L["script"], pages, work / "pages")
-    ok(f"page images: {(work / 'pages').relative_to(cdir)}/ ({len(pages)} PNG)")
+    ok(f"Seitenbilder: {(work / 'pages').relative_to(cdir)}/ ({len(pages)} PNG)")
 
     figs = figures.extract(L["script"], pages, a.n, L["figures"], work / "raw", overwrite=a.force)
     missing = [f for f in figs if f["status"] == "missing"]
-    ok(f"figures: {len(figs)} found, {len(figs) - len(missing)} saved in figures/ "
-       f"(list: {(work / 'figures.tsv').relative_to(cdir)})")
+    ok(f"Abbildungen: {len(figs)} gefunden, {len(figs) - len(missing)} in figures/ gespeichert "
+       f"(Liste: {(work / 'figures.tsv').relative_to(cdir)})")
     for f in missing:
-        warn(f"Abb. {f['no']} (p. {f['page']}) could not be cropped automatically → "
+        warn(f"Abb. {f['no']} (S. {f['page']}) nicht automatisch ausschneidbar → "
              f"python3 lz.py fig {a.course} {a.n} {f['no']} --page {f['page']} --box …")
 
     chaps = script.chapters(L["script"], pages, a.n)
-    ok(f"sections found: {', '.join(c['no'] for c in chaps) or 'none'}")
+    ok(f"Kapitel erkannt: {', '.join(c['no'] for c in chaps) or 'keine'}")
     md = L["md"]
     if md.exists() and not a.force:
-        warn(f"{md.name} already exists, skeleton not written (use --force to overwrite)")
+        warn(f"{md.name} existiert schon, Gerüst nicht geschrieben (--force überschreibt)")
     else:
         md.write_text(script.skeleton(a.n, chaps, figs), encoding="utf-8")
-        ok(f"skeleton: {md.name}")
-    print("Next: read script.md and the page images, look at every figure, write the lesson, then run lz.py check.")
+        ok(f"Gerüst: {md.name}")
+    print("Weiter: script.md und Seitenbilder lesen, jede Abbildung ansehen, Lektion schreiben, dann lz.py check.")
 
 
 def cmd_build(a):
@@ -106,7 +92,7 @@ def cmd_build(a):
     cdir = C.course_dir(a.course)
     files = [C.lesson_md(cdir, a.n)] if a.n else sorted(cdir.glob("lesson-*.md"))
     if not files or not files[0].exists():
-        sys.exit("No lesson file found")
+        sys.exit("Keine Lektionsdatei gefunden")
     issues = 0
     for md in files:
         print(f"→ {md.name}")
@@ -138,17 +124,17 @@ def cmd_check(a):
     pdf, warnings, style_issues = build.build(L["md"])
     issues = report_build(pdf, warnings, style_issues, cdir)
     n_pages = pymupdf.open(pdf).page_count
-    print(f"      ({n_pages} page{'s' if n_pages != 1 else ''})")
+    print(f"      ({n_pages} {'Seite' if n_pages == 1 else 'Seiten'})")
     pages = C.parse_pages(L["pages_spec"], pymupdf.open(L["script"]).page_count)
     report = L["work"] / "coverage.md"
     s = coverage.check(L["script"], pages, L["md"], report)
     mark = "✓" if not (s["weak"] or s["figures_missing"]) else "!"
-    print(f"  {mark} coverage: {s['paragraphs']} paragraphs, {s['weak']} to re-read · "
-          f"figures {s['figures'] - len(s['figures_missing'])}/{s['figures']} · "
-          f"{s['terms_missing']} key terms not found → {report.relative_to(cdir)}")
-    ok(f"preview: {contact_sheet(pdf, L['work'] / 'preview.png').relative_to(cdir)}")
+    print(f"  {mark} Abdeckung: {s['paragraphs']} Absätze, {s['weak']} nachzulesen · "
+          f"Abbildungen {s['figures'] - len(s['figures_missing'])}/{s['figures']} · "
+          f"{s['terms_missing']} Begriffe ohne Treffer → {report.relative_to(cdir)}")
+    ok(f"Vorschau: {contact_sheet(pdf, L['work'] / 'preview.png').relative_to(cdir)}")
     issues += s["weak"] + len(s["figures_missing"])
-    print("DONE: no open issues" if issues == 0 else f"OPEN: {issues} issue(s)")
+    print("FERTIG: keine offenen Punkte" if issues == 0 else f"OFFEN: {issues} Punkt(e)")
     return issues
 
 
@@ -164,46 +150,46 @@ def cmd_template(a):
 
 
 def main():
-    ap = argparse.ArgumentParser(prog="lz.py", description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(prog="lz.py", description="Ein Befehl für alle Schritte der Lernzettel-Erstellung.", formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
 
-    p = sub.add_parser("course", help="create a course folder")
+    p = sub.add_parser("course", help="Kursordner anlegen")
     p.add_argument("course")
     p.set_defaults(func=cmd_course)
 
-    p = sub.add_parser("start", help="prepare a lesson")
+    p = sub.add_parser("start", help="Lektion vorbereiten")
     p.add_argument("course")
     p.add_argument("n", type=int)
-    p.add_argument("--force", action="store_true", help="overwrite skeleton and extracted figures")
+    p.add_argument("--force", action="store_true", help="Gerüst und ausgeschnittene Abbildungen überschreiben")
     p.set_defaults(func=cmd_start)
 
-    p = sub.add_parser("build", help="build PDF(s)")
-    p.add_argument("course", help="course folder or path to a .md file")
+    p = sub.add_parser("build", help="PDF bauen")
+    p.add_argument("course", help="Kursordner oder Pfad zu einer .md-Datei")
     p.add_argument("n", type=int, nargs="?")
     p.set_defaults(func=cmd_build)
 
-    p = sub.add_parser("check", help="build + style + coverage + preview")
+    p = sub.add_parser("check", help="bauen + Stil + Abdeckung + Vorschau")
     p.add_argument("course")
     p.add_argument("n", type=int)
     p.set_defaults(func=cmd_check)
 
-    p = sub.add_parser("fig", help="crop a single figure")
+    p = sub.add_parser("fig", help="eine Abbildung ausschneiden")
     p.add_argument("course")
     p.add_argument("n", type=int)
-    p.add_argument("no", type=int, help="figure number in the script")
+    p.add_argument("no", type=int, help="Abbildungsnummer im Skript")
     p.add_argument("--page", type=int, required=True)
     p.add_argument("--box", type=float, nargs=4, metavar=("X0", "Y0", "X1", "Y1"))
-    p.add_argument("--index", type=int, default=0, help="which caption on the page (0 = first)")
+    p.add_argument("--index", type=int, default=0, help="welche Bildunterschrift der Seite (0 = erste)")
     p.set_defaults(func=cmd_fig)
 
-    p = sub.add_parser("template", help="rebuild the template PDF")
+    p = sub.add_parser("template", help="Template-PDF neu bauen")
     p.set_defaults(func=cmd_template)
 
     a = ap.parse_args()
     try:
         result = a.func(a)
     except C.ConfigError as e:
-        sys.exit(f"Error: {e}")
+        sys.exit(f"Fehler: {e}")
     sys.exit(1 if result else 0)
 
 

@@ -1,9 +1,4 @@
-/* =====================================================================
-   iu-lernzettel · "Clean Girl" layout in greige & sage, compact
-   Sage green is the only accent colour, sans-serif throughout, A4.
-   Rendered with WeasyPrint (tools/build.py). Change only on request,
-   then run: python3 lz.py template
-   ===================================================================== */
+/* Study sheet layout, greige & sage, A4. Rebuild with: python3 lz.py template */
 
 @font-face { font-family: "Poppins"; font-weight: 300; src: url("fonts/Poppins-Light.ttf"); }
 @font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/Poppins-Regular.ttf"); }
@@ -26,7 +21,7 @@
   --sage-tint:  #f3f5f0;   /* 'merke' box */
 }
 
-/* ---------- page ---------- */
+/* Page */
 @page {
   size: A4;
   margin: 15mm 15mm 13mm 15mm;
@@ -51,12 +46,12 @@ pre { font-size: 7.8pt; background: var(--greige); border-left: 2pt solid var(--
 pre code { background: none; border: none; padding: 0; }
 hr { border: none; border-top: .6pt solid var(--line); margin: 3mm 0; }
 
-/* ---------- title block (no title page) ---------- */
+/* Title block (no title page) */
 .title-block { margin: 0 0 1mm 0; }
 .title-block .eyebrow { font: 400 6.6pt "Poppins"; letter-spacing: .28em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 1.2mm; }
 .title-block h1.doc-title { font: 300 19pt/1.15 "Poppins"; color: var(--ink); margin: 0; border: none; padding: 0; string-set: none; break-before: avoid; }
 
-/* ---------- headings ---------- */
+/* Headings */
 /* # = section (1.1 ...): light Poppins with rule, no page break */
 h1 {
   font: 300 13.5pt/1.25 "Poppins"; color: var(--ink);
@@ -75,7 +70,7 @@ h2::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; ba
 h3 { font: 400 8.9pt/1.3 "Poppins"; color: var(--ink); margin: 3mm 0 1mm 0; break-after: avoid; }
 h4 { font: 500 7.4pt "Poppins"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 2.5mm 0 1mm 0; break-after: avoid; }
 
-/* ---------- lists ---------- */
+/* Lists */
 ul, ol { margin: 0 0 1.8mm 0; padding-left: 4.2mm; }
 li { margin-bottom: .5mm; }
 ul > li { list-style: none; position: relative; }
@@ -83,7 +78,7 @@ ul > li::before { content: "•"; color: var(--sage); position: absolute; left: 
 ul ul > li::before { content: "◦"; }
 ol > li::marker { color: var(--ink-faint); }
 
-/* ---------- definition list (term | explanation) ---------- */
+/* Definition list (term | explanation) */
 dl { display: grid; grid-template-columns: 25% 75%; margin: 0 0 2mm 0; }
 dt { font-weight: 700; padding: .6mm 3mm .6mm 0; break-after: avoid; }
 dd { margin: 0; padding: .6mm 0; }
@@ -91,7 +86,7 @@ dd p { margin: 0; }
 dd p + p { margin-top: .6mm; }
 dt.sub::before { content: "› "; }
 
-/* ---------- tables ---------- */
+/* Tables */
 table { width: 100%; border-collapse: collapse; margin: 1mm 0 2.5mm 0; font-size: 8.1pt; break-inside: auto; }
 thead { display: table-header-group; }
 tr { break-inside: avoid; }
@@ -99,7 +94,7 @@ th { background: var(--greige-2); font: 500 7.2pt "Poppins"; letter-spacing: .03
 td { padding: 1.2mm 2.5mm; vertical-align: top; border-bottom: .5pt solid var(--line); }
 td:first-child { font-weight: 700; }
 
-/* ---------- figures ---------- */
+/* Figures */
 figure { margin: 2.5mm auto 3mm auto; text-align: center; break-inside: avoid; }
 figure img { max-width: 100%; max-height: 85mm; }
 figure.w40 img { width: 40%; } figure.w50 img { width: 50%; } figure.w60 img { width: 60%; }
@@ -108,7 +103,7 @@ figure.tall img { max-height: 200mm; }
 figcaption { font-size: 6.9pt; color: var(--ink-faint); margin-top: 1mm; }
 figcaption b { font-weight: 700; color: var(--ink-soft); }
 
-/* ---------- boxes (types follow the German markup: ::: merke etc.) ---------- */
+/* Boxes (types follow the German markup: ::: merke etc.) */
 .box { margin: 2.5mm 0 3mm 0; padding: 2.6mm 4mm 1.8mm 4mm; background: var(--greige); border: .5pt solid var(--line); break-inside: avoid; }
 .box .label { font: 400 6.7pt "Poppins"; letter-spacing: .28em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1.4mm 0; }
 .box > :last-child { margin-bottom: .5mm; }
@@ -122,6 +117,6 @@ figcaption b { font-weight: 700; color: var(--ink-soft); }
 .box.hinweis     { background: #fff; }                        /* clarification */
 .box.long        { break-inside: auto; }                      /* ::: type-lang may break across pages */
 
-/* ---------- helpers ---------- */
+/* Helpers */
 .page-break { break-before: page; }
 .small { font-size: 7.6pt; color: var(--ink-soft); }

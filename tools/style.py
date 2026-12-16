@@ -1,13 +1,4 @@
-"""Style check for lesson Markdown (rules: CLAUDE.md section 4).
-
-Reported as errors:
-- em dash or en dash
-- semicolon
-- full stop after a short bullet (max. 3 words), which is almost never a full sentence
-
-Whether a longer bullet is a full sentence (full stop) or a fragment (no full stop) is decided while
-writing. That cannot be checked reliably, so it is not checked here.
-"""
+"""Style check (CLAUDE.md section 4): dashes, semicolons, full stops after short bullets."""
 from __future__ import annotations
 
 import re
@@ -40,7 +31,7 @@ def check(body: str, offset: int = 0) -> list[tuple[int, str]]:
         if item_start is not None:
             text = " ".join(lines[i].strip() for i in range(item_start, item_end + 1))
             if _short_with_full_stop(text):
-                issues.append((item_end + 1 + offset, "full stop after a bullet that is not a sentence"))
+                issues.append((item_end + 1 + offset, "Punkt hinter Stichpunkt, der kein Satz ist"))
         item_start = item_end = None
 
     for i, line in enumerate(lines):
@@ -56,13 +47,13 @@ def check(body: str, offset: int = 0) -> list[tuple[int, str]]:
             continue
         no = i + 1 + offset
         if "—" in line or "–" in line:
-            issues.append((no, "dash (— or –)"))
+            issues.append((no, "Gedankenstrich (— oder –)"))
         if ";" in re.sub(r"&[a-zA-Z#0-9]+;", "", line):
-            issues.append((no, "semicolon"))
+            issues.append((no, "Semikolon"))
         if s.startswith("|") and not TABLE_SEPARATOR.match(line):
             close_item()
             if any(_short_with_full_stop(c.strip()) for c in s.strip("|").split("|")):
-                issues.append((no, "full stop in a table cell that is not a sentence"))
+                issues.append((no, "Punkt in Tabellenzelle, die kein Satz ist"))
             continue
         if LIST_ITEM.match(line):
             close_item()
