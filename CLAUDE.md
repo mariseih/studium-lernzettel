@@ -1,9 +1,14 @@
 # CLAUDE.md · iu-lernzettel
 
 Dieses Repo erzeugt **druckfertige Lernzettel (PDF) aus IU-Vorlesungsskripten**. Die Regeln gelten für jeden Kurs,
-unabhängig vom Fach. Kursspezifisches steht nur in `kurse/<KURS>/KURS.md`.
+unabhängig vom Fach. Kursspezifisches steht nur in `courses/<KURS>/course.md`.
 
 Alle Schritte laufen über **einen Befehl**: `python3 lz.py …` (Übersicht: `python3 lz.py -h`).
+
+**Sprache im Repo:** Code ist komplett **Englisch** (Python, CSS, Bezeichner, Kommentare, Docstrings, CLI-Befehle
+und Ausgaben, Datei- und Ordnernamen, YAML-Schlüssel). **Deutsch** sind nur README-Dateien, diese CLAUDE.md, die
+Notizen in `course.md` und der Lernzettel-Inhalt samt Kasten-Markup (`::: merke` usw.). Neuen Code immer englisch
+schreiben.
 
 ---
 
@@ -26,45 +31,45 @@ Alle Schritte laufen über **einen Befehl**: `python3 lz.py …` (Übersicht: `p
 iu-lernzettel/
 ├── CLAUDE.md, README.md, requirements.txt, .gitignore
 ├── lz.py                       ← ein Befehl für alles
-├── tools/                      ← Module (build, bilder, skript, abdeckung, stil, kurs)
+├── tools/                      ← Module (build, course, coverage, figures, script, style)
 ├── template/
 │   ├── lernzettel.css          ← Layout, nur auf Wunsch ändern
 │   ├── fonts/                  ← Poppins + Carlito (OFL)
-│   ├── kurs-vorlage/KURS.md
-│   └── beispiel/               ← lektion-beispiel.md + out/Lernzettel_Template.pdf (alle Komponenten)
-└── kurse/<KURS>/
-    ├── KURS.md                 ← Kursdaten + Seitenbereiche je Lektion (YAML oben) + Besonderheiten
-    ├── quellen/                ← Skript-PDF, Folien
-    ├── bilder/                 ← l<N>-abb-<NNN>.png (von lz.py start)
-    ├── lektion-01.md …         ← Lernzettel-Quelltext
+│   ├── course-template/course.md
+│   └── example/                ← lesson-example.md + out/Lernzettel_Template.pdf (alle Komponenten)
+└── courses/<KURS>/
+    ├── course.md               ← Kursdaten + Seitenbereiche je Lektion (YAML oben) + Besonderheiten
+    ├── sources/                ← Skript-PDF, Folien
+    ├── figures/                ← l<N>-fig-<NNN>.png (von lz.py start)
+    ├── lesson-01.md …          ← Lernzettel-Quelltext
     ├── out/                    ← fertige PDFs
-    └── .arbeit/l<N>/           ← Arbeitsdateien: skript.md, seiten/, abbildungen.tsv, abdeckung.md, vorschau.png
+    └── .work/l<N>/             ← Arbeitsdateien: script.md, pages/, figures.tsv, coverage.md, preview.png
 ```
 
-Neuer Kurs: `python3 lz.py kurs <KURS>`, Skript nach `quellen/`, in `KURS.md` Kursdaten, Skriptpfad und je Lektion
+Neuer Kurs: `python3 lz.py course <KURS>`, Skript nach `sources/`, in `course.md` Kursdaten, Skriptpfad und je Lektion
 Titel + **PDF-Seitenbereich** eintragen. Die Lektionsdateien brauchen dann kein eigenes Frontmatter.
-**Vor jeder Arbeit an einem Kurs dessen `KURS.md` lesen**, inklusive Abschnitt „Besonderheiten“.
+**Vor jeder Arbeit an einem Kurs dessen `course.md` lesen**, inklusive Abschnitt „Besonderheiten“.
 
 ---
 
 ## 2 · Ablauf pro Lektion
 
 1. **Vorbereiten**: `python3 lz.py start <KURS> <N>`
-   Erzeugt in `.arbeit/l<N>/` den Skripttext mit Seitenmarken (`skript.md`) und Seitenbilder (`seiten/`), schneidet alle
-   Abbildungen nach `bilder/` aus und legt `lektion-NN.md` als Gerüst an (Unterkapitel + Abbildungen je Kapitel).
-   Vorhandene Dateien bleiben unangetastet, `--neu` überschreibt.
-2. **Lesen**: `skript.md` vollständig lesen. Seitenbilder ansehen, wo Struktur, Tabellen, Kästen oder Randnotizen im
-   Text unklar sind. **Jede Abbildung in `bilder/` ansehen** (§6). Fehlerhafte neu ausschneiden:
-   `python3 lz.py abb <KURS> <N> <ABB-NR> --seite S --box X0 Y0 X1 Y1` (pt ab oben links).
+   Erzeugt in `.work/l<N>/` den Skripttext mit Seitenmarken (`script.md`) und Seitenbilder (`pages/`), schneidet alle
+   Abbildungen nach `figures/` aus und legt `lesson-NN.md` als Gerüst an (Unterkapitel + Abbildungen je Kapitel).
+   Vorhandene Dateien bleiben unangetastet, `--force` überschreibt.
+2. **Lesen**: `script.md` vollständig lesen. Seitenbilder ansehen, wo Struktur, Tabellen, Kästen oder Randnotizen im
+   Text unklar sind. **Jede Abbildung in `figures/` ansehen** (§6). Fehlerhafte neu ausschneiden:
+   `python3 lz.py fig <KURS> <N> <ABB-NR> --page S --box X0 Y0 X1 Y1` (pt ab oben links).
 3. **Schreiben**: Gerüst Absatz für Absatz füllen, in Skript-Reihenfolge, nach §3 bis §5. Abbildungen an die richtige
    Stelle schieben. Den Gerüst-Kommentar oben löschen.
-4. **Prüfen**: `python3 lz.py pruefen <KURS> <N>`
+4. **Prüfen**: `python3 lz.py check <KURS> <N>`
    Baut das PDF, meldet Stilfehler mit Zeilennummer, fehlende oder nicht eingebundene Bilder, schwach abgedeckte
-   Skript-Absätze und fehlende Abbildungen (Details in `.arbeit/l<N>/abdeckung.md`) und legt `vorschau.png` an.
-   Gemeldete Absätze im Skript nachlesen und ergänzen. Wiederholen bis **„FERTIG: keine offenen Punkte“**.
+   Skript-Absätze und fehlende Abbildungen (Details in `.work/l<N>/coverage.md`) und legt `preview.png` an.
+   Gemeldete Absätze im Skript nachlesen und ergänzen. Wiederholen bis **„DONE: no open issues“**.
    Nur reine Überleitungssätze dürfen offen bleiben (in der Abschlussmeldung nennen).
-5. **Sichtkontrolle**: `vorschau.png` ansehen: leere Flächen, zu kleine oder abgeschnittene Bilder, zerrissene Kästen.
-6. **Abschlussmeldung**, kurz: Seitenzahl, Abbildungen Skript vs. Lernzettel, Ergebnis von `pruefen`, bewusst
+5. **Sichtkontrolle**: `preview.png` ansehen: leere Flächen, zu kleine oder abgeschnittene Bilder, zerrissene Kästen.
+6. **Abschlussmeldung**, kurz: Seitenzahl, Abbildungen Skript vs. Lernzettel, Ergebnis von `check`, bewusst
    offene Stellen mit Grund. Kein Schrittprotokoll.
 
 Lieferform: ein PDF pro Lektion.
@@ -100,7 +105,7 @@ Lieferform: ein PDF pro Lektion.
 
 ---
 
-## 4 · Stilregeln (verbindlich, `lz.py pruefen` meldet Verstöße)
+## 4 · Stilregeln (verbindlich, `lz.py check` meldet Verstöße)
 
 **Keine Gedankenstriche (— und –).** Stattdessen:
 - Doppelpunkt, wenn eine Erklärung folgt: „Fixkosten: fallen unabhängig von der Produktionsmenge an“
@@ -130,14 +135,14 @@ falsch:
 - Beispiele: Mieten, Gehälter, Abschreibungen.
 ```
 
-`pruefen` meldet Gedankenstriche, Semikolons und Punkte hinter sehr kurzen Stichpunkten (bis 3 Wörter). Ob ein
-längerer Stichpunkt ein Satz ist, entscheidet man beim Schreiben. Das prüft `pruefen` nicht.
+`check` meldet Gedankenstriche, Semikolons und Punkte hinter sehr kurzen Stichpunkten (bis 3 Wörter). Ob ein
+längerer Stichpunkt ein Satz ist, entscheidet man beim Schreiben. Das prüft `check` nicht.
 
 ---
 
 ## 5 · Komponenten (Markdown)
 
-Gerendert zu sehen in `template/beispiel/out/Lernzettel_Template.pdf`.
+Gerendert zu sehen in `template/example/out/Lernzettel_Template.pdf`.
 
 | Inhalt im Skript | Syntax |
 |---|---|
@@ -149,35 +154,35 @@ Gerendert zu sehen in `template/beispiel/out/Lernzettel_Template.pdf`.
 | Vergleich, Merkmale mehrerer Varianten (1. Spalte fett) | Markdown-Tabelle |
 | gleichrangige Fakten | `- …` |
 | Ablauf, Reihenfolge | `1. …` |
-| Abbildung | `![Abb. N: Titel (Quelle: …)](bilder/lN-abb-NNN.png){: .w60}` |
+| Abbildung | `![Abb. N: Titel (Quelle: …)](figures/lN-fig-NNN.png){: .w60}` |
 | zentrale Definition | `::: definition` … `:::` |
 | Merksatz, Eselsbrücke | `::: merke` |
-| Praxisrelevanz laut Skript | `::: praxis` (Label je Kurs: `praxis_label` in KURS.md) |
+| Praxisrelevanz laut Skript | `::: praxis` (Label je Kurs: `practice_label` in course.md) |
 | Fallbeispiel aus dem Skript | `::: beispiel Fallbeispiel: Name (Quelle, Jahr)` |
 | häufige Verwechslung, Klarstellung | `::: hinweis` |
 
 - Eigenes Kastenlabel: Text nach dem Typ, z. B. `::: merke Merksätze zur Reihenfolge`.
 - Kästen brechen nicht um. Lange Kästen (über ½ Seite) mit `-lang` teilbar machen: `::: beispiel-lang …`.
 - In Kästen ist normales Markdown erlaubt.
-- Seitenumbruch nur bei echten Layoutproblemen: `<div class="seitenumbruch"></div>`. Sonst kein HTML.
-- Frontmatter in der Lektionsdatei ist optional und überschreibt KURS.md (z. B. `titel:`, `datei:`).
+- Seitenumbruch nur bei echten Layoutproblemen: `<div class="page-break"></div>`. Sonst kein HTML.
+- Frontmatter in der Lektionsdatei ist optional und überschreibt course.md (z. B. `title:`, `file:`).
 
 ---
 
 ## 6 · Abbildungen: alle übernehmen
 
 - **Jede Abbildung des Skripts kommt in den Lernzettel**, auch Diagramme, Screenshots, Schaubilder, Charts.
-  `pruefen` zählt nach: fehlende Abbildungen müssen 0 sein.
-- Dateiname `bilder/l<N>-abb-<NNN>.png` mit der **Abbildungsnummer des Skripts** (kursweit fortlaufend).
+  `check` zählt nach: fehlende Abbildungen müssen 0 sein.
+- Dateiname `figures/l<N>-fig-<NNN>.png` mit der **Abbildungsnummer des Skripts** (kursweit fortlaufend).
 - Bildunterschrift: `Abb. <Nr>: <Titel laut Skript> (Quelle: <Quelle laut Skript>)`. Das Gerüst setzt beides schon ein,
   Gedankenstriche aus dem Skripttitel dabei ersetzen (§4).
 - Platzierung direkt nach dem Absatz oder der Begriffsliste, auf die sich die Abbildung bezieht. Was das Skript zur
   Abbildung erklärt (Achsen, Legende, Farben), steht als Text daneben.
 - **Jedes Bild ansehen**: vollständig, scharf, keine abgeschnittenen Beschriftungen, kein Fließtext, keine
-  Bildunterschrift im Bild (die setzt das Template). Sonst mit `lz.py abb … --box` neu ausschneiden
-  (Maße mithilfe von `.arbeit/l<N>/seiten/` abschätzen).
+  Bildunterschrift im Bild (die setzt das Template). Sonst mit `lz.py fig … --box` neu ausschneiden
+  (Maße mithilfe von `.work/l<N>/pages/` abschätzen).
 - Breite so wählen, dass Text im Bild etwa Fließtextgröße hat: `.w40` bis `.w100`, oft reicht `.w50` bis `.w70`.
-  Hohe Grafiken: `.hoch`. Ohne Klasse: volle Breite, max. 85 mm hoch.
+  Hohe Grafiken: `.tall`. Ohne Klasse: volle Breite, max. 85 mm hoch.
 - Grafische Tabellen (Farben, Symbole, Pfeile): als Bild **und** Inhalt als Text.
 
 ---
@@ -193,21 +198,21 @@ Gerendert zu sehen in `template/beispiel/out/Lernzettel_Template.pdf`.
 
 ## 8 · Checkliste vor Abgabe
 
-- [ ] `lz.py pruefen` meldet „FERTIG: keine offenen Punkte“ (oder offene Überleitungssätze sind begründet)
+- [ ] `lz.py check` meldet „DONE: no open issues“ (oder offene Überleitungssätze sind begründet)
 - [ ] Gliederung identisch mit dem Skript
 - [ ] Jede Abbildung angesehen, sauber beschnitten, mit Skriptnummer und Quelle
 - [ ] Aufzählungen vollständig, Zahlen, Jahre und Quellen übernommen
 - [ ] Punkte gesetzt nach §4: Sätze mit Punkt, Stichpunkte ohne Satz ohne Punkt
 - [ ] Keine Lernziele, kein Einordnungssatz, keine Zusammenfassung, kein Klausur-Fokus
-- [ ] `vorschau.png` geprüft
-- [ ] Maßstab für Tiefe ist `pruefen`, nicht die Seitenzahl
+- [ ] `preview.png` geprüft
+- [ ] Maßstab für Tiefe ist `check`, nicht die Seitenzahl
 
 ---
 
 ## 9 · Git und Urheberrecht
 
-IU-Skripte und Kursunterlagen sind urheberrechtlich geschützt. Die `.gitignore` lässt aus `kurse/` **nur `KURS.md`
-und `lektion-*.md`** ins Git. Skripte, Folien, ausgeschnittene Abbildungen, PDFs und `.arbeit/` bleiben lokal.
+IU-Skripte und Kursunterlagen sind urheberrechtlich geschützt. Die `.gitignore` lässt aus `courses/` **nur `course.md`
+und `lesson-*.md`** ins Git. Skripte, Folien, ausgeschnittene Abbildungen, PDFs und `.work/` bleiben lokal.
 Zusätzlich sind PDF-, Office- und ZIP-Dateien im ganzen Repo ausgeschlossen (außer dem Template-PDF).
 Diese Regeln nicht aufweichen. Repo privat halten.
 

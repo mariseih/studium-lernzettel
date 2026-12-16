@@ -1,1 +1,1 @@
-"""Werkzeuge für iu-lernzettel. Aufruf über lz.py im Hauptordner."""
+"""Tools for iu-lernzettel. Entry point: lz.py in the repository root."""

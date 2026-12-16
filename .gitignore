@@ -1,16 +1,16 @@
 # ===================================================================
-#  Kursunterlagen werden NIE hochgeladen.
-#  In kurse/<KURS>/ kommen nur die eigenen Texte ins Git:
-#  KURS.md und lektion-*.md. Alles andere bleibt lokal:
-#  Skripte, Folien, Abbildungen aus dem Skript, PDFs, Arbeitsdateien.
+#  Course material is NEVER committed.
+#  From courses/<COURSE>/ only your own texts go into git:
+#  course.md and lesson-*.md. Everything else stays local:
+#  scripts, slides, figures cropped from the script, PDFs, work files.
 # ===================================================================
-kurse/*/*
-kurse/*/.*
-!kurse/*/KURS.md
-!kurse/*/lektion-*.md
-kurse/*/lektion-*.*.md
+courses/*/*
+courses/*/.*
+!courses/*/course.md
+!courses/*/lesson-*.md
+courses/*/lesson-*.*.md
 
-# Sicherheitsnetz: Dokumente nirgends im Repo, außer dem Template-PDF
+# Safety net: no documents anywhere in the repo, except the template PDF
 *.pdf
 *.doc
 *.docx
@@ -19,9 +19,9 @@ kurse/*/lektion-*.*.md
 *.key
 *.epub
 *.zip
-!template/beispiel/out/Lernzettel_Template.pdf
+!template/example/out/Lernzettel_Template.pdf
 
-# Umgebung
+# Environment
 .venv/
 __pycache__/
 .ruff_cache/

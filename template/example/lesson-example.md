@@ -1,10 +1,10 @@
 ---
-kurscode: KURSCODE01
-kurs: Kursname laut Skript
-kurs_kurz: Kursname kurz
-lektion: 0
-titel: Titel der Lektion
-datei: Lernzettel_Template
+course_code: KURSCODE01
+course: Kursname laut Skript
+course_short: Kursname kurz
+lesson: 0
+title: Titel der Lektion
+file: Lernzettel_Template
 ---
 
 # 0.1 Erstes Unterkapitel
@@ -36,7 +36,7 @@ Zentrale Definition aus dem Skript, nah am Original formuliert. **Kernaussage fe
 2. **Schritt 2**: zweite Phase
 3. **Schritt 3**: dritte Phase
 
-![Abb. 1: Titel der Abbildung wie im Skript, kurze Einordnung (Quelle: Autor, Jahr)](bilder/l0-abb-001.png){: .w80}
+![Abb. 1: Titel der Abbildung wie im Skript, kurze Einordnung (Quelle: Autor, Jahr)](figures/l0-fig-001.png){: .w80}
 
 Begriff C
 :   Begriffe, die direkt unter einer Abbildung erklärt werden, folgen als Begriffsliste.
@@ -57,7 +57,7 @@ Vergleiche (A vs. B) werden immer als Tabelle gesetzt. Die erste Spalte ist auto
 | Eigenschaft 2 | **Wichtiger Unterschied** | Gegenstück |
 | Folge | Was passiert bei A | Was passiert bei B |
 
-![Abb. 2: Diagramm aus dem Skript, Werte bleiben lesbar (Quelle: Statistikquelle, Jahr)](bilder/l0-abb-002.png){: .w70}
+![Abb. 2: Diagramm aus dem Skript, Werte bleiben lesbar (Quelle: Statistikquelle, Jahr)](figures/l0-fig-002.png){: .w70}
 
 ### Zwischenüberschrift innerhalb eines Themas
 
