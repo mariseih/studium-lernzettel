@@ -1,0 +1,30 @@
+# ===================================================================
+#  Kursunterlagen werden NIE hochgeladen.
+#  In kurse/<KURS>/ kommen nur die eigenen Texte ins Git:
+#  KURS.md und lektion-*.md. Alles andere bleibt lokal:
+#  Skripte, Folien, Abbildungen aus dem Skript, PDFs, Arbeitsdateien.
+# ===================================================================
+kurse/*/*
+kurse/*/.*
+!kurse/*/KURS.md
+!kurse/*/lektion-*.md
+kurse/*/lektion-*.*.md
+
+# Sicherheitsnetz: Dokumente nirgends im Repo, außer dem Template-PDF
+*.pdf
+*.doc
+*.docx
+*.ppt
+*.pptx
+*.key
+*.epub
+*.zip
+!template/beispiel/out/Lernzettel_Template.pdf
+
+# Umgebung
+.venv/
+__pycache__/
+.ruff_cache/
+*.pyc
+.DS_Store
+.icloud

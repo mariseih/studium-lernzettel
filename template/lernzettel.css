@@ -1,0 +1,127 @@
+/* =====================================================================
+   iu-lernzettel · Layout "Clean Girl" in Greige & Sage, kompakt
+   Salbeigrün ist der einzige Akzent, durchgehend sans-serif, A4.
+   Gerendert mit WeasyPrint (tools/build.py). Nur auf Wunsch ändern,
+   danach: python3 lz.py template
+   ===================================================================== */
+
+@font-face { font-family: "Poppins"; font-weight: 300; src: url("fonts/Poppins-Light.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 400; src: url("fonts/Poppins-Regular.ttf"); }
+@font-face { font-family: "Poppins"; font-weight: 500; src: url("fonts/Poppins-Medium.ttf"); }
+@font-face { font-family: "Carlito"; font-weight: 400; font-style: normal; src: url("fonts/Carlito-Regular.ttf"); }
+@font-face { font-family: "Carlito"; font-weight: 700; font-style: normal; src: url("fonts/Carlito-Bold.ttf"); }
+@font-face { font-family: "Carlito"; font-weight: 400; font-style: italic; src: url("fonts/Carlito-Italic.ttf"); }
+@font-face { font-family: "Carlito"; font-weight: 700; font-style: italic; src: url("fonts/Carlito-BoldItalic.ttf"); }
+
+:root {
+  --ink:        #34312b;   /* Fließtext */
+  --ink-soft:   #6f6a62;   /* Sekundärtext */
+  --ink-faint:  #a39d94;   /* Kopf-/Fußzeile, Bildunterschriften */
+  --greige:     #f4f2ee;   /* Kästen */
+  --greige-2:   #eeebe6;   /* Tabellenkopf */
+  --line:       #e6e1db;   /* Linien, Rahmen */
+  --line-2:     #c8c0b4;   /* kräftigere Linie */
+  --sage:       #9ca98f;   /* EINZIGER Akzent */
+  --sage-dark:  #7d8a70;   /* Akzent-Text (Labels) */
+  --sage-tint:  #f3f5f0;   /* Merke */
+}
+
+/* ---------- Seite ---------- */
+@page {
+  size: A4;
+  margin: 15mm 15mm 13mm 15mm;
+  @top-left   { content: string(kurs); font: 400 6.6pt "Carlito"; letter-spacing: .06em; color: var(--ink-faint); vertical-align: bottom; padding-bottom: 3.5mm; }
+  @top-right  { content: string(abschnitt); font: 400 6.6pt "Carlito"; letter-spacing: .06em; color: var(--ink-faint); vertical-align: bottom; padding-bottom: 3.5mm; }
+  @bottom-center { content: counter(page) " / " counter(pages); font: 400 6.6pt "Carlito"; letter-spacing: .12em; color: var(--ink-faint); }
+}
+@page :first {
+  @top-left { content: none; } @top-right { content: none; }
+}
+
+html { font-family: "Carlito", sans-serif; font-size: 8.6pt; line-height: 1.5; color: var(--ink); }
+body { margin: 0; }
+.kurs-string { string-set: kurs content(); display: block; height: 0; overflow: hidden; font-size: 0; }
+
+p { margin: 0 0 1.8mm 0; orphans: 2; widows: 2; }
+strong, b { font-weight: 700; }
+em, i { font-style: italic; }
+a { color: inherit; text-decoration: none; }
+code { font-family: "Carlito", monospace; font-size: .95em; background: var(--greige); border: .5pt solid var(--line); padding: 0 1mm; border-radius: 1mm; }
+pre { font-size: 7.8pt; background: var(--greige); border-left: 2pt solid var(--line-2); padding: 3mm 4mm; white-space: pre-wrap; break-inside: avoid; }
+pre code { background: none; border: none; padding: 0; }
+hr { border: none; border-top: .6pt solid var(--line); margin: 3mm 0; }
+
+/* ---------- Titelblock (keine Titelseite) ---------- */
+.titelblock { margin: 0 0 1mm 0; }
+.titelblock .eyebrow { font: 400 6.6pt "Poppins"; letter-spacing: .28em; color: var(--ink-faint); text-transform: uppercase; margin-bottom: 1.2mm; }
+.titelblock h1.doc-title { font: 300 19pt/1.15 "Poppins"; color: var(--ink); margin: 0; border: none; padding: 0; string-set: none; break-before: avoid; }
+
+/* ---------- Überschriften ---------- */
+/* # = Unterkapitel (1.1 …): leichte Poppins mit Linie, kein Seitenumbruch */
+h1 {
+  font: 300 13.5pt/1.25 "Poppins"; color: var(--ink);
+  margin: 6.5mm 0 3mm 0; padding-bottom: 1.6mm; border-bottom: .8pt solid var(--line-2);
+  string-set: abschnitt content();
+  break-after: avoid;
+}
+.titelblock + h1 { margin-top: 4mm; }
+/* ## = Thema mit Salbei-Quadrat */
+h2 {
+  font: 400 10.2pt/1.3 "Poppins"; color: var(--ink);
+  margin: 4.5mm 0 1.8mm 0; break-after: avoid;
+}
+h2::before { content: ""; display: inline-block; width: 2.2mm; height: 2.2mm; background: var(--sage); margin-right: 2.2mm; vertical-align: .1mm; }
+/* ### = Zwischenüberschrift */
+h3 { font: 400 8.9pt/1.3 "Poppins"; color: var(--ink); margin: 3mm 0 1mm 0; break-after: avoid; }
+h4 { font: 500 7.4pt "Poppins"; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-soft); margin: 2.5mm 0 1mm 0; break-after: avoid; }
+
+/* ---------- Listen ---------- */
+ul, ol { margin: 0 0 1.8mm 0; padding-left: 4.2mm; }
+li { margin-bottom: .5mm; }
+ul > li { list-style: none; position: relative; }
+ul > li::before { content: "•"; color: var(--sage); position: absolute; left: -3.2mm; }
+ul ul > li::before { content: "◦"; }
+ol > li::marker { color: var(--ink-faint); }
+
+/* ---------- Begriffsliste (Begriff | Erklärung) ---------- */
+dl { display: grid; grid-template-columns: 25% 75%; margin: 0 0 2mm 0; }
+dt { font-weight: 700; padding: .6mm 3mm .6mm 0; break-after: avoid; }
+dd { margin: 0; padding: .6mm 0; }
+dd p { margin: 0; }
+dd p + p { margin-top: .6mm; }
+dt.sub::before { content: "› "; }
+
+/* ---------- Tabellen ---------- */
+table { width: 100%; border-collapse: collapse; margin: 1mm 0 2.5mm 0; font-size: 8.1pt; break-inside: auto; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { background: var(--greige-2); font: 500 7.2pt "Poppins"; letter-spacing: .03em; color: var(--ink-soft); text-align: left; padding: 1.3mm 2.5mm; border-bottom: .6pt solid var(--line-2); }
+td { padding: 1.2mm 2.5mm; vertical-align: top; border-bottom: .5pt solid var(--line); }
+td:first-child { font-weight: 700; }
+
+/* ---------- Abbildungen ---------- */
+figure { margin: 2.5mm auto 3mm auto; text-align: center; break-inside: avoid; }
+figure img { max-width: 100%; max-height: 85mm; }
+figure.w40 img { width: 40%; } figure.w50 img { width: 50%; } figure.w60 img { width: 60%; }
+figure.w70 img { width: 70%; } figure.w80 img { width: 80%; } figure.w100 img { width: 100%; max-height: none; }
+figure.hoch img { max-height: 200mm; }
+figcaption { font-size: 6.9pt; color: var(--ink-faint); margin-top: 1mm; }
+figcaption b { font-weight: 700; color: var(--ink-soft); }
+
+/* ---------- Kästen ---------- */
+.box { margin: 2.5mm 0 3mm 0; padding: 2.6mm 4mm 1.8mm 4mm; background: var(--greige); border: .5pt solid var(--line); break-inside: avoid; }
+.box .label { font: 400 6.7pt "Poppins"; letter-spacing: .28em; text-transform: uppercase; color: var(--ink-faint); margin: 0 0 1.4mm 0; }
+.box > :last-child { margin-bottom: .5mm; }
+.box ul { margin-bottom: 1mm; }
+
+.box.definition  { }                                          /* Kerndefinition */
+.box.merke       { background: var(--sage-tint); border-color: #e3e8dc; }
+.box.merke .label { color: var(--sage-dark); }
+.box.praxis      { }                                          /* Praxisbezug */
+.box.beispiel    { }                                          /* Fallbeispiel */
+.box.hinweis     { background: #fff; }                        /* Klarstellung, Abgrenzung */
+.box.lang        { break-inside: auto; }                      /* ::: typ-lang darf umbrechen */
+
+/* ---------- Hilfsklassen ---------- */
+.seitenumbruch { break-before: page; }
+.klein { font-size: 7.6pt; color: var(--ink-soft); }
