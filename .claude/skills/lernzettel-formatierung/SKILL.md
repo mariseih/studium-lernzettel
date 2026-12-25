@@ -68,10 +68,19 @@ falsch
 | häufige Verwechslung, Klarstellung | `::: hinweis` |
 | sonstiger Kasten mit eigenem Label | `::: info Label` |
 
+- **Zusammengehörige Werte stehen untereinander.** Haben mehrere Zeilen dieselbe Form, z. B. „Feld: Wert“, „Name = Wert“
+  oder „Name -> Wert“, werden sie eine Tabelle. So beginnen alle Werte auf derselben Höhe. Das gilt besonders für
+  Programmausgaben, Protokolle und Dateilisten. Mehrere Datensätze mit gleichen Feldern werden Spalten nebeneinander.
+- **Spalten nie mit Leerzeichen ausrichten**, auch nicht in Codeblöcken. Die Schrift hat ungleich breite Zeichen, die
+  Spalten verrutschen im PDF. Codeblöcke nur für echten Code oder Befehle verwenden.
+- Lange, schmale Listen in einer Tabelle mit zwei Hälften nebeneinander setzen, z. B. „Nr., Eintrag, Nr., Eintrag“.
+  Gemeinsame Pfade oder Vorsätze einmal darüber nennen.
+- Mehrere Paare mit „→“ stehen je auf einer eigenen Zeile, nicht hintereinander in einem Satz.
+- In Tabellenzellen trennt `<br>` mehrere Werte.
 - Ein Kasten endet mit einer eigenen Zeile `:::`. In Kästen ist normales Markdown erlaubt.
 - Text nach dem Kastentyp ersetzt das Label, z. B. `::: merke Reihenfolge merken`.
 - Kästen bleiben auf einer Seite. Über eine halbe Seite hinaus `-lang` anhängen, z. B. `::: beispiel-lang …`.
-- Seitenumbruch nur bei echten Layoutproblemen mit `<div class="page-break"></div>`. Sonst kein HTML.
+- Seitenumbruch nur bei echten Layoutproblemen mit `<div class="page-break"></div>`. Außer `<br>` in Tabellen sonst kein HTML.
 - Kursdaten und Titel kommen aus `course.md`. Ein eigener Kopf in der Lektionsdatei ist nicht nötig.
 
 ## 4 Layout
@@ -93,6 +102,7 @@ Danach **jede Seite der Vorschau ansehen** und achten auf
 - große leere Flächen
 - abgeschnittene, quer liegende, zu kleine oder zu große Bilder
 - zerrissene Tabellen und Überschriften ohne folgenden Text
+- Werte, Pfeile oder Spalten, die nicht auf derselben Höhe beginnen
 - sichtbare Markdown-Zeichen wie `**` oder `:::`
 
 Fehlt ein Paket oder `.venv`, steht die Einrichtung in der `README.md`.
