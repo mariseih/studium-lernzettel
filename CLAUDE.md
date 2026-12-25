@@ -35,6 +35,7 @@ mit `.venv/bin/python` aus dem Hauptordner. Neue Programme nur anlegen, wenn Les
 
 ```
 ├── .claude/skills/             Anweisungen und Programme
+├── docs/                       Bilder für die README
 ├── template/
 │   ├── lernzettel.css          Layout
 │   ├── fonts/                  Poppins und Carlito
