@@ -1,6 +1,6 @@
 ---
 name: lernzettel
-description: Erstellt eine Lektion komplett, vom Skript bis zum fertigen Lernzettel-PDF. Verwenden, wenn die Nutzerin einen Lernzettel oder eine Zusammenfassung einer Lektion möchte oder einen vorhandenen Lernzettel inhaltlich ändern will.
+description: Erstellt eine Lektion komplett, vom Skript bis zum fertigen Lernzettel-PDF. Verwenden, wenn ein Lernzettel oder eine Zusammenfassung einer Lektion gewünscht ist oder ein vorhandener Lernzettel inhaltlich geändert werden soll.
 argument-hint: <KURSCODE> <LEKTION>
 ---
 

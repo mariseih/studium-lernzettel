@@ -1,6 +1,6 @@
 ---
 name: lernzettel-pruefen
-description: Vergleicht einen fertigen Lernzettel Absatz für Absatz mit dem Skript und meldet Lücken, Fehler und Formatverstöße. Verwenden nach dem Schreiben einer Lektion oder wenn die Nutzerin einen Lernzettel prüfen lassen will.
+description: Vergleicht einen fertigen Lernzettel Absatz für Absatz mit dem Skript und meldet Lücken, Fehler und Formatverstöße. Verwenden nach dem Schreiben einer Lektion oder wenn ein Lernzettel geprüft werden soll.
 argument-hint: <KURSCODE> <LEKTION>
 context: fork
 agent: general-purpose
@@ -45,7 +45,7 @@ Fehlen Skripttext oder Vorschau, zuerst mit den Befehlen aus diesen Skills erzeu
 
 ## Ergebnis
 
-Das Protokoll nach `courses/<KURS>/.work/l<N>/check.md` schreiben, damit die Nutzerin es nachvollziehen kann. Jeder
+Das Protokoll nach `courses/<KURS>/.work/l<N>/check.md` schreiben, damit die Prüfung nachvollziehbar ist. Jeder
 Absatz des Skripts bekommt eine Zeile, auch wenn alles stimmt.
 
 | S. | Absatz im Skript | Stelle im Lernzettel | Ergebnis |

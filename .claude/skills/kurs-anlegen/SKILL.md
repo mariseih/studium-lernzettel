@@ -1,6 +1,6 @@
 ---
 name: kurs-anlegen
-description: Legt einen neuen Kurs an und füllt course.md aus dem Skript aus. Verwenden, wenn die Nutzerin einen neuen Kurs anlegen will oder für eine Lektion Kursdaten oder Seitenbereiche fehlen.
+description: Legt einen neuen Kurs an und füllt course.md aus dem Skript aus. Verwenden, wenn ein neuer Kurs angelegt werden soll oder für eine Lektion Kursdaten oder Seitenbereiche fehlen.
 argument-hint: <KURSCODE> [Pfad zum Skript-PDF]
 ---
 
@@ -24,4 +24,4 @@ Eingabe: $ARGUMENTS
    - Einleitung, Literaturlisten und Anhang sind keine Lektionen.
 6. Unter „Besonderheiten“ notieren, was für diesen Kurs wichtig ist, z. B. Autor:in und Jahr des Skripts, feste
    Schreibweisen und Zahl der Abbildungen.
-7. Der Nutzerin die Lektionen mit Seitenbereichen als kleine Tabelle zeigen, damit sie sie prüfen kann.
+7. Die Lektionen mit Seitenbereichen als kleine Tabelle im Chat zeigen und um Kontrolle bitten.

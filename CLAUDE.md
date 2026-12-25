@@ -25,8 +25,8 @@ aus dem Gedächtnis arbeiten.
 | `lernzettel-formatierung` | Schreibweise, Bausteine, Layout, PDF bauen |
 | `lernzettel-pruefen` | unabhängiger Vergleich mit dem Skript |
 
-Jede Regel steht nur an **einer** Stelle. Wünscht die Nutzerin eine dauerhafte Änderung, den passenden Skill anpassen und
-ihr die geänderte Stelle zeigen.
+Jede Regel steht nur an **einer** Stelle. Ist eine dauerhafte Änderung gewünscht, den passenden Skill anpassen und
+die geänderte Stelle im Chat zeigen.
 
 Programme gibt es nur für das, was Claude nicht selbst kann. Sie liegen im jeweiligen Skill unter `scripts/` und laufen
 mit `.venv/bin/python` aus dem Hauptordner. Neue Programme nur anlegen, wenn Lesen und Ansehen nicht reicht.
@@ -52,7 +52,7 @@ mit `.venv/bin/python` aus dem Hauptordner. Neue Programme nur anlegen, wenn Les
 ## Sprache
 
 - **Code ist Englisch**, also Python, CSS, Kommentare, Datei- und Ordnernamen, YAML-Schlüssel. Kommentare kurz halten.
-- **Alles, was die Nutzerin liest, ist Deutsch.** Dazu gehören Skills samt Namen, READMEs, diese Datei, Ausgaben der
+- **Alles, was Menschen hier lesen, ist Deutsch.** Dazu gehören Skills samt Namen, READMEs, diese Datei, Ausgaben der
   Programme, Lernzettel und Antworten im Chat.
 - Die Satzzeichenregeln aus `lernzettel-formatierung` gelten auch für READMEs, diese Datei und Antworten im Chat.
 
