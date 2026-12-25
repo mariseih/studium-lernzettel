@@ -4,7 +4,7 @@ Druckfertige Lernzettel zur Klausurvorbereitung, von Claude aus dem Skript erste
 
 Skript bereitlegen, Lektion nennen, fertiges PDF bekommen. Claude liest das Skript, schreibt den Lernzettel und vergleicht ihn Absatz für Absatz mit dem Original. Entstanden ist das Projekt für Skripte der IU.
 
-Passend dazu gibt es den **[Klausurtrainer fürs Studium](https://github.com/mariseih/studium-klausurtrainer)**, eine Quiz-Webseite für eigene Fragen.
+Passend dazu gibt es den **[Klausurtrainer fürs Studium](https://github.com/mariseih/studium-klausurtrainer)**, eine Quiz-Webseite für eigene Fragen. Beides ist auf meine eigene Lernmethode abgestimmt, aber jeder Mensch lernt anders, also nimm dir einfach, was für dich passt.
 
 | Seite 1 | Seite 2 |
 |---|---|
