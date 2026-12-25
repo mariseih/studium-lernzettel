@@ -67,7 +67,6 @@ falsch
 | Fallbeispiel aus dem Skript | `::: beispiel Fallbeispiel: Name (Quelle, Jahr)` |
 | häufige Verwechslung, Klarstellung | `::: hinweis` |
 | sonstiger Kasten mit eigenem Label | `::: info Label` |
-| Fußnote am Seitenende, z. B. Quelle mit Link | `[^1]` im Text, am Dateiende `[^1]: Quelle, <https://…>` |
 
 - Ein Kasten endet mit einer eigenen Zeile `:::`. In Kästen ist normales Markdown erlaubt.
 - Text nach dem Kastentyp ersetzt das Label, z. B. `::: merke Reihenfolge merken`.

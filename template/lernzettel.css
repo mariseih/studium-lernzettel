@@ -105,7 +105,7 @@ figure.tall img { max-height: 200mm; }
 figcaption { font-size: 6.9pt; color: var(--ink-faint); margin-top: 1mm; }
 figcaption b { font-weight: 700; color: var(--ink-soft); }
 
-/* Footnotes */
+/* Footnote, only used in the example */
 .footnote { float: footnote; font: 400 6.9pt/1.4 "Carlito"; color: var(--ink-soft); }
 .footnote::footnote-call { content: counter(footnote); font-size: .7em; vertical-align: super; line-height: 0; color: var(--accent); }
 .footnote::footnote-marker { content: counter(footnote) " "; color: var(--accent); }

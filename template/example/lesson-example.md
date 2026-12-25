@@ -12,7 +12,7 @@ file: Lernzettel_Template
 **Konrad Adenauer** (CDU) war der **erste Bundeskanzler** der Bundesrepublik Deutschland. Er regierte von 1949 bis 1963.
 
 ::: definition
-Der Bundeskanzler oder die Bundeskanzlerin **bestimmt die Richtlinien der Politik** und trägt dafür die Verantwortung.[^1]
+Der Bundeskanzler oder die Bundeskanzlerin **bestimmt die Richtlinien der Politik** und trägt dafür die Verantwortung.<span class="footnote">Art. 65 Satz 1 Grundgesetz (GG), <a href="https://www.gesetze-im-internet.de/gg/art_65.html">https://www.gesetze-im-internet.de/gg/art_65.html</a>, abgerufen am 25.12.2026</span>
 :::
 
 | Person | Amt | Amtszeit |
@@ -107,5 +107,3 @@ Speichergrößen werden in **Byte** angegeben, Übertragungsraten meist in **Bit
 ::: info Rechenweg
 100 Megabit ÷ 8 = 12,5 Megabyte
 :::
-
-[^1]: Art. 65 Satz 1 Grundgesetz (GG), <https://www.gesetze-im-internet.de/gg/art_65.html>, abgerufen am 25.12.2026
