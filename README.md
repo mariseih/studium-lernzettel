@@ -4,7 +4,7 @@ Druckfertige Lernzettel zur Klausurvorbereitung, von Claude aus dem Skript erste
 
 Skript bereitlegen, Lektion nennen, fertiges PDF bekommen. Claude liest das Skript, schreibt den Lernzettel und vergleicht ihn Absatz für Absatz mit dem Original. Entstanden ist das Projekt für Skripte der IU.
 
-Passend dazu gibt es den **[Klausurtrainer fürs Studium](https://github.com/mariseih/studium-klausurtrainer)**, eine Quiz-Webseite für eigene Fragen. Mehr dazu unter [Meine Lernmethode](#meine-lernmethode).
+Passend dazu gibt es den **[Klausurtrainer fürs Studium](https://github.com/mariseih/studium-klausurtrainer)**, eine Quiz-Webseite für eigene Fragen.
 
 | Seite 1 | Seite 2 |
 |---|---|
@@ -55,12 +55,6 @@ Alle Regeln stehen in Skills. Das sind Textdateien mit Anweisungen für Claude, 
 | [lernzettel-pruefen](.claude/skills/lernzettel-pruefen/SKILL.md) | Vergleich mit dem Skript |
 
 Jeder Skill lässt sich auch einzeln starten, zum Beispiel `/lernzettel-pruefen DLMXYZ01 1`. Der Ordner `.claude` ist im Finder versteckt, mit ⌘ ⇧ . blendest du ihn ein.
-
-## Meine Lernmethode
-
-Die Lernzettel und der [Klausurtrainer](https://github.com/mariseih/studium-klausurtrainer) sind passend zueinander gebaut, auf Basis meiner eigenen Lernmethode. Mit dem Lernzettel lerne ich den Stoff, mit dem Quiz frage ich ihn ab. Beide funktionieren auch einzeln.
-
-Jede Person lernt anders und kann ihre eigene Lernmethode haben. Nimm dir, was für dich passt, und ändere den Rest.
 
 ## Installation
 
