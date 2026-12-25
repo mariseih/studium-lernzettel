@@ -1,32 +1,31 @@
-# Courses
+# Kurse
 
-Ein Ordner pro Kurs, benannt nach dem Kurscode.
+Ein Ordner pro Kurs, benannt nach dem Kurscode. Alle Kurse bleiben auf deinem Gerät, Git ignoriert sie. Einen neuen Kurs legst du in Claude Code an.
 
-## Neuen Kurs anlegen
-
-```bash
-python3 lz.py course DLMXYZ01
+```text
+/kurs-anlegen DLMXYZ01 ~/Downloads/skript.pdf
 ```
-
-Danach das Skript nach `sources/` legen und `course.md` ausfüllen.
 
 ## Aufbau eines Kurses
 
-```
-courses/DLMXYZ01/
-├── course.md          Kursdaten, Seitenbereiche je Lektion, Besonderheiten
-├── lesson-01.md …     Lernzettel-Text
-├── sources/           Skript-PDF, Folien
-├── figures/           aus dem Skript ausgeschnittene Abbildungen
-├── out/               fertige PDFs
-└── .work/             Arbeitsdateien je Lektion
-```
-
-## Was ins Git kommt
-
-| Datei oder Ordner | Git |
+| Datei oder Ordner | Inhalt |
 |---|---|
-| `course.md`, `lesson-*.md` | ja |
-| `sources/`, `figures/`, `out/`, `.work/` | nein, bleibt lokal |
+| `course.md` | Kursdaten, Seitenbereiche, Besonderheiten |
+| `lesson-01.md` … | Text der Lernzettel |
+| `sources/` | Skript, Folien |
+| `figures/` | Abbildungen aus dem Skript |
+| `out/` | fertige PDFs |
+| `.work/` | Arbeitsdateien und Prüfprotokoll |
 
-Der Ablauf pro Lektion steht in der [`CLAUDE.md`](../CLAUDE.md) unter §2.
+## Einstellungen in `course.md`
+
+| Schlüssel | Bedeutung |
+|---|---|
+| `course_code` | Kurscode, erscheint in Kopfzeile und Titel |
+| `course` | Kursname laut Skript |
+| `course_short` | Kurzname für die Kopfzeile |
+| `script` | Pfad zum Skript, vom Kursordner aus |
+| `practice_label` | optional, eigene Beschriftung der Praxis-Kästen |
+| `lessons` | je Lektion Titel und PDF-Seiten |
+
+Darunter stehen die **Besonderheiten**. Trage dort alles ein, was Claude für diesen Kurs wissen soll.

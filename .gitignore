@@ -1,9 +1,6 @@
-# Course material stays local, only course.md and lesson-*.md are committed
-courses/*/*
-courses/*/.*
-!courses/*/course.md
-!courses/*/lesson-*.md
-courses/*/lesson-*.*.md
+# Public repo: course material and study sheets made from it must never be published
+courses/*
+!courses/README.md
 
 # Safety net: no documents anywhere in the repo, except the template PDF
 *.pdf
@@ -18,8 +15,8 @@ courses/*/lesson-*.*.md
 
 # Environment
 .venv/
+.work/
+.claude/settings.local.json
 __pycache__/
 .ruff_cache/
-*.pyc
 .DS_Store
-.icloud

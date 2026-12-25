@@ -1,16 +1,22 @@
-"""Lesson Markdown -> study-sheet PDF (WeasyPrint). Called via lz.py."""
+#!/usr/bin/env python3
+"""Lesson Markdown -> study-sheet PDF plus preview images (WeasyPrint). Output is German."""
 from __future__ import annotations
 
+import argparse
 import html
 import re
+import sys
 from pathlib import Path
 
 import markdown
+import pymupdf
+import yaml
+from weasyprint import CSS, HTML
+from weasyprint.text.fonts import FontConfiguration
 
-from . import course as C
-from . import style
-
-CSS_FILE = C.TEMPLATE / "lernzettel.css"
+ROOT = Path(__file__).resolve().parents[4]
+CSS_FILE = ROOT / "template" / "lernzettel.css"
+PREVIEW_DPI = 110
 
 # Box markup stays German (it lives in German notes): ::: merke [label] ... :::, suffix "-lang" allows page breaks
 BOX_LABELS = {
@@ -24,18 +30,35 @@ BOX_LABELS = {
 BOX_OPEN = re.compile(r"^:::\s*([a-zA-ZäöüÄÖÜ\-]+)(?:\s+(.*?))?\s*$")
 BOX_CLOSE = re.compile(r"^:::\s*$")
 IMAGE_PARAGRAPH = re.compile(r"<p>\s*(<img [^>]*?/?>)\s*</p>")
+TERM = re.compile(r"(?:<dt\b[^>]*>.*?</dt>\s*)+(?:<dd>.*?</dd>\s*)+", re.S)
 IMAGE_MD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
 # Metadata
+def split_front_matter(text: str) -> tuple[dict, str]:
+    """Split YAML front matter (--- ... ---) from the body."""
+    m = re.match(r"---\n(.*?)\n---[ \t]*(?:\n|$)", text, re.S)
+    return (yaml.safe_load(m.group(1)) or {}, text[m.end():]) if m else ({}, text)
+
+
+def load_course(folder: Path) -> dict:
+    path = folder / "course.md"
+    return split_front_matter(path.read_text(encoding="utf-8"))[0] if path.exists() else {}
+
+
+def lesson_number(md: Path) -> int | None:
+    m = re.search(r"lesson-(\d+)", md.stem)
+    return int(m.group(1)) if m else None
+
+
 def metadata(md: Path, front_matter: dict) -> dict:
     """course.md supplies course data and the lesson title. The lesson's own front matter overrides."""
-    c = C.load_course(md.parent)
-    n = front_matter.get("lesson", C.lesson_number_from_file(md))
+    c = load_course(md.parent)
+    n = front_matter.get("lesson", lesson_number(md))
     meta = {k: c[k] for k in ("course_code", "course", "course_short", "practice_label") if c.get(k)}
     if n is not None:
         meta["lesson"] = n
-        title = (c.get("lessons", {}).get(int(n)) or {}).get("title")
+        title = ((c.get("lessons") or {}).get(int(n)) or {}).get("title")
         if title:
             meta["title"] = title
     meta.update({k: v for k, v in front_matter.items() if v is not None})
@@ -103,6 +126,7 @@ def html_document(body: str, meta: dict, warnings: list) -> str:
     h = markdown.markdown(body, extensions=["extra", "sane_lists"], output_format="html5")
     h = wrap_figures(h)
     h = re.sub(r"<dt>\s*(?:›|&rsaquo;)\s*", '<dt class="sub">', h)  # "› term" = sub-term
+    h = TERM.sub(r'<div class="term">\g<0></div>', h)  # keeps term and explanation on one page
     header = " · ".join(str(x) for x in [meta.get("course_code"), meta.get("course_short") or meta.get("course")] if x)
     return (f'<!DOCTYPE html><html lang="de"><head><meta charset="utf-8">'
             f'<title>{html.escape(str(meta.get("title", "")))}</title></head><body>'
@@ -139,21 +163,44 @@ def output_name(meta: dict, md: Path) -> str:
 
 
 # Build
-def build(md: Path, write_html: bool = False) -> tuple[Path, list[str], list[tuple[int, str]]]:
-    """Build the PDF. Returns (pdf_path, warnings, style_issues)."""
-    from weasyprint import CSS, HTML  # imported late so lz.py can print an install hint
+def write_preview(pdf: Path, dest: Path) -> int:
+    """One PNG per page for visual review. Replaces the previous preview."""
+    dest.mkdir(parents=True, exist_ok=True)
+    for old in dest.glob("p*.png"):
+        old.unlink()
+    doc = pymupdf.open(pdf)
+    for i, page in enumerate(doc, 1):
+        page.get_pixmap(dpi=PREVIEW_DPI).save(dest / f"p{i:02d}.png")
+    return doc.page_count
 
+
+def build(md: Path) -> int:
+    """Build PDF and preview. Returns the number of warnings."""
     md = md.resolve()
-    raw = md.read_text(encoding="utf-8")
-    front_matter, body = C.split_front_matter(raw)
+    front_matter, body = split_front_matter(md.read_text(encoding="utf-8"))
     meta = metadata(md, front_matter)
-    warnings = check_images(body, md, meta.get("lesson"))
-    style_issues = style.check(body, raw.count("\n") - body.count("\n"))
+    n = meta.get("lesson")
+    warnings = check_images(body, md, n)
     doc = html_document(body, meta, warnings)
-    out = md.parent / "out"
-    out.mkdir(exist_ok=True)
-    pdf = out / output_name(meta, md)
-    if write_html:
-        (out / (pdf.stem + ".html")).write_text(doc, encoding="utf-8")
-    HTML(string=doc, base_url=str(md.parent)).write_pdf(pdf, stylesheets=[CSS(filename=str(CSS_FILE))])
-    return pdf, warnings, style_issues
+    pdf = md.parent / "out" / output_name(meta, md)
+    pdf.parent.mkdir(exist_ok=True)
+    fonts = FontConfiguration()  # needed for the fonts in template/fonts, otherwise only installed fonts are used
+    css = CSS(filename=str(CSS_FILE), font_config=fonts)
+    HTML(string=doc, base_url=str(md.parent)).write_pdf(pdf, stylesheets=[css], font_config=fonts)
+    preview = md.parent / ".work" / (f"l{n}" if n is not None else md.stem) / "preview"
+    pages = write_preview(pdf, preview)
+    print(f"PDF: {pdf} ({pages} {'Seite' if pages == 1 else 'Seiten'})")
+    print(f"Vorschau: {preview}")
+    for w in warnings:
+        print(f"! {w}")
+    return len(warnings)
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Lernzettel-PDF bauen")
+    ap.add_argument("files", type=Path, nargs="+", metavar="lesson-NN.md")
+    sys.exit(1 if sum(build(md) for md in ap.parse_args().files) else 0)
+
+
+if __name__ == "__main__":
+    main()
