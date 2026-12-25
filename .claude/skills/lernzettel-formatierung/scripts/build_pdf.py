@@ -31,6 +31,9 @@ BOX_OPEN = re.compile(r"^:::\s*([a-zA-ZäöüÄÖÜ\-]+)(?:\s+(.*?))?\s*$")
 BOX_CLOSE = re.compile(r"^:::\s*$")
 IMAGE_PARAGRAPH = re.compile(r"<p>\s*(<img [^>]*?/?>)\s*</p>")
 TERM = re.compile(r"(?:<dt\b[^>]*>.*?</dt>\s*)+(?:<dd>.*?</dd>\s*)+", re.S)
+FOOTNOTES = re.compile(r'<div class="footnote">.*?</div>', re.S)
+FOOTNOTE_TEXT = re.compile(r'<li id="fn:([^"]+)">\s*<p>(.*?)</p>\s*</li>', re.S)
+FOOTNOTE_REF = re.compile(r'<sup id="fnref\d*:([^"]+)">.*?</sup>', re.S)
 IMAGE_MD = re.compile(r"!\[[^\]]*\]\(([^)\s]+)")
 
 
@@ -111,6 +114,17 @@ def wrap_figures(h: str) -> str:
     return IMAGE_PARAGRAPH.sub(replace, h)
 
 
+def place_footnotes(h: str) -> str:
+    """Move footnote texts from the end of the document to their reference, the CSS puts them at the page bottom."""
+    block = FOOTNOTES.search(h)
+    if not block:
+        return h
+    texts = {key: re.sub(r'(?:&#160;|\s)*<a class="footnote-backref".*?</a>', "", text, flags=re.S)
+             for key, text in FOOTNOTE_TEXT.findall(block.group(0))}
+    h = h[:block.start()] + h[block.end():]
+    return FOOTNOTE_REF.sub(lambda m: f'<span class="footnote">{texts[m.group(1)]}</span>', h)
+
+
 def title_block(meta: dict) -> str:
     eyebrow = " · ".join(str(x) for x in [
         meta.get("course_code"),
@@ -124,7 +138,7 @@ def title_block(meta: dict) -> str:
 def html_document(body: str, meta: dict, warnings: list) -> str:
     body = expand_boxes(body, meta, warnings)
     h = markdown.markdown(body, extensions=["extra", "sane_lists"], output_format="html5")
-    h = wrap_figures(h)
+    h = wrap_figures(place_footnotes(h))
     h = re.sub(r"<dt>\s*(?:›|&rsaquo;)\s*", '<dt class="sub">', h)  # "› term" = sub-term
     h = TERM.sub(r'<div class="term">\g<0></div>', h)  # keeps term and explanation on one page
     header = " · ".join(str(x) for x in [meta.get("course_code"), meta.get("course_short") or meta.get("course")] if x)

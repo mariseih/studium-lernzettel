@@ -30,6 +30,7 @@
   @top-right  { content: string(section); font: 400 6.6pt "Carlito"; letter-spacing: .06em; color: var(--ink-faint); vertical-align: bottom; padding-bottom: 3.5mm; }
   @bottom-center { content: counter(page) " / " counter(pages); font: 400 6.6pt "Carlito"; letter-spacing: .12em; color: var(--ink-faint); }
 }
+@page { @footnote { border-top: .5pt solid var(--line-strong); padding-top: 1.5mm; margin-top: 3mm; } }
 @page :first {
   @top-left { content: none; } @top-right { content: none; }
 }
@@ -103,6 +104,11 @@ figure.w70 img { width: 70%; } figure.w80 img { width: 80%; } figure.w100 img { 
 figure.tall img { max-height: 200mm; }
 figcaption { font-size: 6.9pt; color: var(--ink-faint); margin-top: 1mm; }
 figcaption b { font-weight: 700; color: var(--ink-soft); }
+
+/* Footnotes */
+.footnote { float: footnote; font: 400 6.9pt/1.4 "Carlito"; color: var(--ink-soft); }
+.footnote::footnote-call { content: counter(footnote); font-size: .7em; vertical-align: super; line-height: 0; color: var(--accent); }
+.footnote::footnote-marker { content: counter(footnote) " "; color: var(--accent); }
 
 /* Boxes (types follow the German markup: ::: merke etc.) */
 .box { margin: 2.5mm 0 3mm 0; padding: 2.6mm 4mm 1.8mm 4mm; background: var(--box); border: .5pt solid var(--line); break-inside: avoid; }
